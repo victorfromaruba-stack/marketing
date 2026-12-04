@@ -320,13 +320,17 @@ h1 span{display:block}
 .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pick span{
   position:relative;display:flex;align-items:center;min-height:50px;padding:0 16px 8px;border-radius:var(--r-key);
-  background:var(--k,var(--keycap));color:var(--on-key);box-shadow:var(--sh-cap);font:600 14px/1 var(--f-display);letter-spacing:.01em;
-  transition:transform var(--d-release) var(--ease-out),box-shadow var(--d-release) var(--ease-out);
+  background:var(--key-off);color:var(--on-key-off);font:600 14px/1 var(--f-display);letter-spacing:.01em;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .08),inset 0 -2px 0 rgb(0 0 0 / .3),0 1px 1px hsl(var(--shadow) / .35),0 6px 9px -7px hsl(var(--shadow) / .6);
+  transition:transform var(--d-release) var(--ease-out),box-shadow var(--d-release) var(--ease-out),background-color var(--d-release) var(--ease-out),color var(--d-release) var(--ease-out);
 }
+/* Unpicked = an off key like the hero's: dark cap, LED off, only a colour band on its top edge says which level. Picked = the key in colour, pressed, LED lit. */
 .pick.a{--k:var(--key-a)} .pick.b{--k:var(--key-b)} .pick.c{--k:var(--key-c)}
-.pick:not(.a):not(.b):not(.c) span{color:var(--ink)}
-.pick span::after{content:"";position:absolute;left:50%;bottom:7px;width:12px;height:4px;margin-left:-6px;border-radius:1px;background:var(--led-off);box-shadow:inset 0 1px 1px rgb(0 0 0 / .25)}
-.pick input:checked + span{transform:translateY(1px);box-shadow:var(--sh-key-down)}
+.pick span::before{content:"";position:absolute;inset:0 0 auto;height:2px;border-radius:var(--r-key) var(--r-key) 0 0;background:var(--k,transparent);opacity:.9}
+.pick span::after{content:"";position:absolute;left:50%;bottom:7px;width:12px;height:4px;margin-left:-6px;border-radius:1px;background:rgb(255 255 255 / .07);box-shadow:inset 0 1px 1px rgb(0 0 0 / .25)}
+.pick input:checked + span{background:var(--k,var(--keycap));color:var(--on-key);transform:translateY(1px);box-shadow:var(--sh-key-down)}
+.pick:not(.a):not(.b):not(.c) input:checked + span{color:var(--ink)}
+.pick input:checked + span::before{display:none}
 .pick input:checked + span::after{background:radial-gradient(ellipse at 50% 40%,var(--led-hot) 0 22%,var(--led) 64%)}
 .pick input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
 .pick input:active + span{transform:translateY(1px) scale(.97);transition-duration:var(--d-press)}
