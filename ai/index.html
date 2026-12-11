@@ -179,6 +179,8 @@ h3{font-size:22px;line-height:1.2;letter-spacing:-.012em}
 .bar.show{transform:none;visibility:visible;transition:transform var(--d-sheet) var(--ease-out),visibility 0s}
 .bar .go{min-height:44px;padding:0 16px 0 14px;font-size:15px;gap:10px}
 .bar .led{width:10px}
+/* under 360 px the bar has no room for the words beside the key: the four-key mark stays, the name is still read aloud */
+@media (max-width:359px){.bar .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
 /* ── Brand ── */
 .brand{display:flex;align-items:center;gap:10px;margin:0;font:600 16px/1 var(--f-display);letter-spacing:.01em}
