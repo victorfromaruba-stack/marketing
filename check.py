@@ -5,6 +5,7 @@
 # Google: on the real domain no noindex (meta or header); canonical, title, description, OG image that loads, JSON-LD
 #   that parses and whose prices, phone and email are the ones on the page; sitemap URLs answer 200; robots names it.
 #   The demos host keeps noindex, so the copy of this page at /c/ is never indexed.
+# Work: the lede's number word equals the cards in #work; each build link answers 200 with its client's name in the title.
 # Phone and laptop (390 and 1440 px): no console errors, no sideways scroll, every image loads, every #link has a
 #   target, all three "Start a project" buttons (hero, sticky key, contact) open WhatsApp +297 747 7794 with the brief intact (checked in the browser
 #   after wa.me hands it on), and every outside link answers.
@@ -73,6 +74,18 @@ try:
 except Exception as e: fails.append(f'JSON-LD: {e}')
 for p in PRICES:
     if p not in home: fails.append(f'price {p} missing')
+# Work: the lede's number word is the number of cards in #work (2 .build + 2 .mini); each build opens a page titled with its client
+WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
+work = re.search(r'<section class="work".*?</section>', home, re.S)[0]
+lede = re.search(r'<p class="lede">(\w+) builds', work)
+cards = len(re.findall(r'<article\b', work))
+if not lede or WORDS.get(lede[1].lower()) != cards: fails.append(f'Work lede says {lede and lede[1]}, the section has {cards} cards')
+for art in re.findall(r'<article class="build.*?</article>', work, re.S):
+    client = re.search(r'<p class="tag"><b>([^<]+)</b>', art)[1]
+    link = re.search(r'<a class="go" href="([^"]+)"', art)[1]
+    st, _, body, _ = get(link, follow=True)
+    title = re.search(r'<title>([^<]*)</title>', body)
+    if st != 200 or not title or client not in title[1]: fails.append(f'build link {link} answers {st}, title {title and title[1]!r} lacks {client!r}')
 sm = get(BASE + 'sitemap.xml')[2]
 locs = re.findall(r'<loc>([^<]+)</loc>', sm)
 if not locs: fails.append('sitemap has no URLs')
