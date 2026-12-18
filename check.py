@@ -57,6 +57,7 @@ meta = lambda name: (re.search(rf'<meta (?:name|property)="{name}" content="([^"
 if st != 200: fails.append(f'home answers {st}')
 if REAL and ('noindex' in meta('robots') or 'noindex' in (h.get('X-Robots-Tag') or '')): fails.append('home is noindex on the real domain')
 if '<link rel="canonical" href="https://arubawebstudio.com/">' not in home: fails.append('canonical missing')
+if 'system.arubawebstudio.com/px?s=aws"' not in home: fails.append('visitor counter tag missing (mission/visits.js)')
 title = re.search(r'<title>([^<]+)</title>', home)
 if not title or 'Aruba Webstudio' not in title[1]: fails.append('title missing')
 if not 120 <= len(meta('description')) <= 160: fails.append(f'description is {len(meta("description"))} chars')
