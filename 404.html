@@ -6,8 +6,8 @@
 <title>Page not found | Aruba Webstudio</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071A26">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3EFE3">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#253122">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBE6A0">
 <link rel="icon" type="image/svg+xml" href="/brand/logo/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
@@ -18,10 +18,10 @@
 @font-face{font-family:"Familjen Grotesk";src:url(/assets/familjen-grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Martian Mono";src:url(/assets/martian-mono.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Familjen fallback";src:local("Helvetica Neue"),local("Helvetica"),local("Arial");size-adjust:97%}
-:root{color-scheme:dark light;--bg:#071A26;--bg-top:#04111A;--fg:#F3EFE3;--fg-muted:#B4BEBF;--fg-subtle:#8FA6B4;
-  --accent:#FABA5E;--accent-hover:#FCC676;--accent-fg:#071A26;--focus:#F3EFE3;--gutter:24px;--ease-out:cubic-bezier(.22,1,.36,1)}
-@media (prefers-color-scheme:light){:root{--bg:#F3EFE3;--bg-top:#EAE5D7;--fg:#0B2F48;--fg-muted:#3E596A;--fg-subtle:#506876;
-  --accent:#0B2F48;--accent-hover:#123D5C;--accent-fg:#F3EFE3;--focus:#0B2F48}}
+:root{color-scheme:dark light;--bg:#253122;--bg-top:#253122;--fg:#FBE6A0;--fg-muted:#B6BFC1;--fg-subtle:#9AA39A;
+  --accent:#FBE6A0;--accent-hover:#FDEFC0;--accent-fg:#253122;--focus:#FBE6A0;--gutter:24px;--ease-out:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:light){:root{--bg:#FCF3D6;--bg-top:#FBE6A0;--fg:#253122;--fg-muted:#4F5A47;--fg-subtle:#5E6854;
+  --accent:#253122;--accent-hover:#33432F;--accent-fg:#FBE6A0;--focus:#253122}}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:max(16px,env(safe-area-inset-top)) var(--gutter) max(32px,env(safe-area-inset-bottom));
@@ -35,7 +35,7 @@ main{align-self:center;padding:48px 0 64px}
 h1{margin:0;font-weight:600;font-size:clamp(2.6rem,1.15rem + 7vw,5.25rem);line-height:.95;letter-spacing:-.043em;text-wrap:balance;max-width:11ch}
 p{margin:24px 0 0;max-width:34ch;font-family:"Martian Mono",Menlo,monospace;font-size:.8125rem;line-height:1.62;letter-spacing:-.01em;color:var(--fg-muted);text-wrap:pretty}
 nav{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
-.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--accent);color:var(--accent-fg);
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:2px;background:var(--accent);color:var(--accent-fg);
   font-size:1.125rem;font-weight:600;letter-spacing:-.01em;text-decoration:none;transition:transform .16s var(--ease-out),background-color .16s var(--ease-out)}
 .cta:active{transform:scale(.97);transition-duration:.09s}
 nav a:not(.cta){display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;

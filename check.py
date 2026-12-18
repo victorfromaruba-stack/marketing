@@ -78,7 +78,7 @@ for p in PRICES:
 # Work: the lede's number word is the number of cards in #work (2 .build + 2 .mini); each build opens a page titled with its client
 WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
 work = re.search(r'<section class="work".*?</section>', home, re.S)[0]
-lede = re.search(r'<p class="lede">(\w+) builds', work)
+lede = re.search(r'id="work-h">(\w+) builds', work)
 cards = len(re.findall(r'<article\b', work))
 if not lede or WORDS.get(lede[1].lower()) != cards: fails.append(f'Work lede says {lede and lede[1]}, the section has {cards} cards')
 for art in re.findall(r'<article class="build.*?</article>', work, re.S):
