@@ -117,9 +117,11 @@ records are how a site half-works for half its visitors.
 ## What the page claims, and where each claim comes from
 
 Every number on the page is read from code or a live site, never estimated.
-House of Mosaic: 13 artworks = `app-test/content/artworks/`, 5 interface
-languages = `app-test/src/i18n/`. Store release is NOT claimed: the Play
-developer account is still open in `STORE-LISTING.md`. Client descriptions
+House of Mosaic: 13 artworks in the collection = entries in
+`app-test/content/artworks/`, 5 languages = locale files in `app-test/src/i18n/`.
+Neither is a recognition test: the page says "in the collection", not
+"recognised". Store release is NOT claimed: the Play developer account is
+still open in `STORE-LISTING.md`. Client descriptions
 match what each live site shows. Re-check them when a client site changes.
 
 Screens in the work rail are captures of the live sites at 390px
