@@ -6,7 +6,7 @@
 #   that parses and whose prices, phone and email are the ones on the page; sitemap URLs answer 200; robots names it.
 #   The demos host keeps noindex, so the copy of this page at /c/ is never indexed.
 # Work: the lede's number word equals the cards in #work; each build link answers 200 with its client's name in the title.
-# Front desk: the home block links to our own desk and to /frontdesk/, and says the price and languages that page says.
+# Front desk: the home block links to our own desk and to /frontdesk/, and says the price, languages, final price and stop line that page says.
 # Phone and laptop (390 and 1440 px): no console errors, no sideways scroll, every image loads, every #link has a
 #   target, all three "Start a project" buttons (hero, sticky key, contact) open WhatsApp +297 747 7794 through the counted link (checked in the browser
 #   until WhatsApp opens), and every outside link answers.
@@ -79,9 +79,10 @@ for p in PRICES:
 # Front desk block: both links are there and its price and languages are the offer page's own
 desk = (re.search(r'<section class="desk.*?</section>', home, re.S) or [''])[0]
 offer = get(BASE + 'frontdesk/')[2]
-for need in ('href="https://system.arubawebstudio.com/frontdesk/aruba-webstudio"', 'href="/frontdesk/"', 'US$49 a month', 'English, Dutch or Spanish'):
+FINAL, STOP = 'The price is the final price, nothing is added on top', 'Stop any time with one WhatsApp message'
+for need in ('href="https://system.arubawebstudio.com/frontdesk/aruba-webstudio"', 'href="/frontdesk/#price"', 'US$49 a month', FINAL, STOP, 'English, Dutch or Spanish'):
     if need not in desk: fails.append(f'front desk block lacks {need}')
-for need in ('$49 a month', 'English, Dutch or Spanish', 'The first ten businesses pay no setup cost', 'px?s=aws-fd'):
+for need in ('$49 a month', '>$49<', '>$99<', '>$149<', '>$249<', '>$399<', FINAL, STOP, 'English, Dutch or Spanish', 'The first ten businesses pay no setup cost', 'px?s=aws-fd'):
     if need not in offer: fails.append(f'offer page no longer says {need!r}; the home block does')
 # Work: the lede's number word is the number of cards in #work (2 .build + 2 .mini); each build opens a page titled with its client
 WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
