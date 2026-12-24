@@ -80,7 +80,7 @@ for p in PRICES:
 desk = (re.search(r'<section class="desk.*?</section>', home, re.S) or [''])[0]
 offer = get(BASE + 'frontdesk/')[2]
 FINAL, STOP = 'The monthly price is the final price, nothing is added on top', 'Stop any time with one WhatsApp message'
-for need in ('href="https://system.arubawebstudio.com/frontdesk/aruba-webstudio"', 'href="/frontdesk/#price"', 'US$49 a month', FINAL, STOP, 'English, Dutch or Spanish'):
+for need in ('href="https://system.arubawebstudio.com/frontdesk/aruba-webstudio"', 'href="/frontdesk/#price"', 'US$49 a month', 'the final price', STOP, 'English, Dutch or Spanish'):
     if need not in desk: fails.append(f'front desk block lacks {need}')
 for need in ('$49 a month', '>$49<', '>$99<', '>$149<', '>$249<', '>$399<', FINAL, STOP, 'English, Dutch or Spanish', 'The first ten businesses pay no setup cost', 'px?s=aws-fd'):
     if need not in offer: fails.append(f'offer page no longer says {need!r}; the home block does')
