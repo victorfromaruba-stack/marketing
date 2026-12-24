@@ -66,5 +66,9 @@ invented numbers.
 Visitor counter `<img src="https://system.arubawebstudio.com/px?s=aws">` at the end of body; `check.py` fails without it.
 `check.py` is the one check; run it against any deployment URL before and after a deploy.
 
+## Front desk block (24 Dec 2026)
+Between the hero and the work: what the front desk does, US$49 a month, "Try ours" and the offer page. The picture is our
+own desk. Languages and price must be the ones /frontdesk/ says; `check.py` compares them.
+
 ## Open
 `brand/` (the brand book page and `brand/tokens.css`) still shows the 5 Nov navy palette. Move it to 303 next.

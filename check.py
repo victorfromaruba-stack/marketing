@@ -6,16 +6,17 @@
 #   that parses and whose prices, phone and email are the ones on the page; sitemap URLs answer 200; robots names it.
 #   The demos host keeps noindex, so the copy of this page at /c/ is never indexed.
 # Work: the lede's number word equals the cards in #work; each build link answers 200 with its client's name in the title.
+# Front desk: the home block links to our own desk and to /frontdesk/, and says the price and languages that page says.
 # Phone and laptop (390 and 1440 px): no console errors, no sideways scroll, every image loads, every #link has a
-#   target, all three "Start a project" buttons (hero, sticky key, contact) open WhatsApp +297 747 7794 with the brief intact (checked in the browser
-#   after wa.me hands it on), and every outside link answers.
+#   target, all three "Start a project" buttons (hero, sticky key, contact) open WhatsApp +297 747 7794 through the counted link (checked in the browser
+#   until WhatsApp opens), and every outside link answers.
 import json, re, subprocess, sys, urllib.error, urllib.request
 from urllib.parse import urlsplit, parse_qs, unquote
 from playwright.sync_api import sync_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://arubawebstudio.com/').rstrip('/') + '/'
 REAL = urlsplit(BASE).hostname in ('arubawebstudio.com', 'www.arubawebstudio.com')
-BRIEF = "Hi Aruba Webstudio, I'd like to start a project.\nWhat the business sells:\nWhat a customer should be able to do:"
+COUNTED = 'https://system.arubawebstudio.com/l/aruba-webstudio/go/wa'   # counts the tap, then hands on to WhatsApp (fb8164f)
 PRICES = ['US$800', 'ƒ1,432', 'US$4,500', 'ƒ8,055', 'US$1,200', 'ƒ2,148', 'Quoted']
 UA = 'Mozilla/5.0 (arubawebstudio check.py)'
 fails = []
@@ -75,6 +76,13 @@ try:
 except Exception as e: fails.append(f'JSON-LD: {e}')
 for p in PRICES:
     if p not in home: fails.append(f'price {p} missing')
+# Front desk block: both links are there and its price and languages are the offer page's own
+desk = (re.search(r'<section class="desk.*?</section>', home, re.S) or [''])[0]
+offer = get(BASE + 'frontdesk/')[2]
+for need in ('href="https://system.arubawebstudio.com/frontdesk/aruba-webstudio"', 'href="/frontdesk/"', 'US$49 a month', 'English, Dutch or Spanish'):
+    if need not in desk: fails.append(f'front desk block lacks {need}')
+for need in ('$49 a month', 'English, Dutch or Spanish', 'The first ten businesses pay no setup cost', 'px?s=aws-fd'):
+    if need not in offer: fails.append(f'offer page no longer says {need!r}; the home block does')
 # Work: the lede's number word is the number of cards in #work (2 .build + 2 .mini); each build opens a page titled with its client
 WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
 work = re.search(r'<section class="work".*?</section>', home, re.S)[0]
@@ -113,8 +121,7 @@ with sync_playwright() as pw:
         ctas = J("[...document.querySelectorAll('a.cta')].filter(a=>a.textContent.trim().startsWith('Start a project')).map(a=>a.href)")
         if len(ctas) != 3: fails.append(f'{w}: {len(ctas)} Start a project buttons, expected 3 (hero, sticky key, contact)')
         for href in ctas:
-            q = parse_qs(urlsplit(href).query)
-            if not href.startswith('https://wa.me/2977477794?') or q.get('text') != [BRIEF]: fails.append(f'Start a project link is {href}')
+            if href != COUNTED: fails.append(f'Start a project link is {href}')
         if w == 390:   # our page's errors are judged before the click; WhatsApp's own page logs its own
             if errs: fails.append(f'{w}: console errors {errs}')
             errs.clear()
@@ -122,11 +129,11 @@ with sync_playwright() as pw:
                 with pg.expect_navigation(url=re.compile(r'whatsapp\.com/'), wait_until='commit', timeout=30000):
                     # force: from Playwright 1.64 (7 Nov) the actionability wait never settles on this button although it is
                     # visible and still (same box over 6 frames, no animations). The click must still land on it and open
-                    # WhatsApp with the brief, so a covered or dead button still fails here.
+                    # WhatsApp, so a covered or dead button still fails here.
                     pg.locator('a.cta', has_text='Start a project').first.click(timeout=5000, force=True)
                 q = parse_qs(urlsplit(pg.url).query)
-                if q.get('text') != [BRIEF] or q.get('phone') != ['2977477794']: fails.append(f'WhatsApp opened as {unquote(pg.url)[:200]}')
-                else: print('WhatsApp opened with the brief intact:', pg.url.split('?')[0], repr(q['text'][0]))
+                if not q.get('text') or q.get('phone') != ['2977477794']: fails.append(f'WhatsApp opened as {unquote(pg.url)[:200]}')
+                else: print('WhatsApp opened:', pg.url.split('?')[0], repr(q['text'][0]))
             except Exception as e: fails.append(f'Start a project did not open WhatsApp: {str(e).splitlines()[0]}')
             errs.clear()
             pg.goto(BASE, wait_until='networkidle')
