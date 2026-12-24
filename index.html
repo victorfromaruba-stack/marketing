@@ -244,15 +244,14 @@ h3{margin:0;font-weight:600;line-height:1.1;letter-spacing:-.026em;text-wrap:bal
 .shot img{width:100%;height:auto;aspect-ratio:280/606;border-radius:9% / 4.16%;box-shadow:var(--shot);background:var(--rule)}
 
 /* ---- Front desk: the one thing on this page with a monthly price ---- */
-.desk{padding-block:96px 24px}
+.desk{padding-block:88px 0}
 .desk .lede{color:var(--fg)}
 .desk .where{margin-top:12px;max-width:38ch;color:var(--fg-muted);text-wrap:pretty}
 .desk .rate{margin-top:28px;font-weight:600;font-size:1.375rem;line-height:1.2;letter-spacing:-.026em;font-variant-numeric:tabular-nums}
 .desk .act{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .desk .act .cta{flex:1 0 100%}
-.desk figure{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:20px;align-items:end}
-.desk figure img{width:100%;height:auto;border-radius:2px;box-shadow:var(--shot);background:var(--rule)}
-.desk figcaption{margin:0;grid-row:1}
+.desk figure{margin:40px 0 0 auto;width:min(76%,300px)}
+.desk .shot img{aspect-ratio:620/1145;border-radius:7% / 3.8%}
 
 /* ---- Work ---- */
 .build{padding-top:56px}
@@ -367,10 +366,10 @@ h3{margin:0;font-weight:600;line-height:1.1;letter-spacing:-.026em;text-wrap:bal
   .tag,.cap,.mono,.fine,.langs,.pin,.mark{font-size:.8125rem}
   .relief{height:176px;--r:44px}
 
-  .desk{padding-block:152px 40px;grid-template-rows:auto 1fr;align-items:start}
+  .desk{padding-block:128px 0;grid-template-rows:auto 1fr;align-items:start}
   .desk h2,.desk .say{grid-column:1 / span 7}
   .desk .lede{font-size:1.1875rem}
-  .desk figure{grid-column:8 / -1;grid-row:1 / span 2;margin:8px 0 0;grid-template-columns:minmax(0,1fr) minmax(0,320px)}
+  .desk figure{grid-column:9 / span 4;grid-row:1 / span 2;margin:8px 0 0;width:min(100%,340px)}
 
   .hom{align-items:start;row-gap:64px}
   .hom .txt{grid-column:1 / span 5}
@@ -462,11 +461,11 @@ h3{margin:0;font-weight:600;line-height:1.1;letter-spacing:-.026em;text-wrap:bal
   <h2 id="desk-h">An AI front desk for the hours you’re closed.</h2>
   <div class="say">
     <p class="lede">It answers your customers day and night in English, Dutch or Spanish, from your own prices and hours. When someone wants to book, the request comes to you to confirm.</p>
-    <p class="where">It opens from a link, so it goes on your website, on your Instagram or in a WhatsApp message.</p>
+    <p class="where">It’s a page with its own link. Put that on your website or your Instagram, or send it on WhatsApp.</p>
     <p class="rate">From US$49 a month. No setup cost for the first ten businesses.</p>
-    <p class="act"><a class="cta" href="https://system.arubawebstudio.com/frontdesk/aruba-webstudio">Try ours</a><a class="go" href="/frontdesk/">See what it can and can’t do</a></p>
+    <p class="act"><a class="cta" href="https://system.arubawebstudio.com/frontdesk/aruba-webstudio">Try our front desk</a><a class="go" href="/frontdesk/">See what it can and can’t do</a></p>
   </div>
-  <figure><img src="/frontdesk/chat-en.webp" width="620" height="1145" loading="lazy" decoding="async" alt="Our own front desk: a customer asks for a call on Monday and gets a card with the day, time and name to check before sending"><figcaption class="cap">Our own front desk, taking a call-back request.</figcaption></figure>
+  <figure><picture class="shot"><img src="/frontdesk/chat-en.webp" width="620" height="1145" loading="lazy" decoding="async" alt="Our own front desk: a customer asks for a call on Monday and gets a card with the day, time and name to check before sending"></picture><figcaption class="cap">Our own front desk, taking a call-back request.</figcaption></figure>
 </section>
 
 <section class="work" id="work" aria-labelledby="work-h">
